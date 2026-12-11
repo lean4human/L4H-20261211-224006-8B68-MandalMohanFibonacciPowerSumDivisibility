@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-224006-8B68-MandalMohanFibonacciPowerSumDivisibility",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each fixed positive integer $k$, are there infinitely many even positive integers $n$ and infinitely many odd positive integers $n$ satisfying the divisibility condition below?\n\n$$\\sum_{i=1}^{n} i^{k-1} \\mid \\sum_{i=1}^{n} F_i^k.$$",
+          "title": "Mandal and Mohan’s question on divisibility of Fibonacci power sums",
+          "value": "This asks whether the infinitude known for exponents one and two extends to all positive integer exponents, separately for even and odd prefix lengths."
+        },
+        "zh": {
+          "statement": "对每个固定的正整数 $k$，满足下列整除条件的正整数 $n$ 中，是否有无穷多个偶数，也有无穷多个奇数？\n\n$$\\sum_{i=1}^{n} i^{k-1} \\mid \\sum_{i=1}^{n} F_i^k.$$",
+          "title": "Mandal 与 Mohan 的斐波那契幂和整除问题",
+          "value": "此问考察指数为一和二时已知的无穷性，能否推广到所有正整数指数，并在奇数与偶数前缀长度上分别成立。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sagar Mandal",
+          "Mohan"
+        ],
+        "locator": "Introduction, page four, Question One dot Fifteen.",
+        "path": "README.md",
+        "prior_credit": "The introduction credits Fatehizadeh and Yaqubi with the even case at exponent one and Flynn-Connolly with the odd case at exponent one. Mandal and Mohan establish both parities at exponent two in Theorem One dot Sixteen.",
+        "revision": "3063558665c6a6b50ffdba8a85426a70468b01d7",
+        "sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7"
+      },
+      "state": "preparing",
+      "target_digest": "8bbd315bd04d4f3ac8d9b813cd3b59dc0a7b8b450b7f2452fce6e2e78f0b2c46"
+    }
+  }
 }
