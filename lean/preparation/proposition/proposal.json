@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each fixed positive integer $k$",
+      "id": "positive-exponent",
+      "lean_fragment": "∀ k : ℕ, 1 ≤ k →\n    let hasDivisibility (n : ℕ) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Fibonacci sequence is defined by $F_0=0$, $F_1=1$, and $F_{i+2}=F_{i+1}+F_i$ for every integer $i\\ge 0$.",
+      "id": "fibonacci-recurrence",
+      "lean_fragment": "(Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib i) ^ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sum_{i=1}^{n} i^{k-1} \\mid \\sum_{i=1}^{n} F_i^k.$$",
+      "id": "prefix-divisibility",
+      "lean_fragment": "1 ≤ n ∧\n        (Finset.sum (Finset.Icc 1 n) (fun i => i ^ (k - 1))) ∣\n          (Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib i) ^ k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "are there infinitely many even positive integers $n$",
+      "id": "infinitely-many-even-lengths",
+      "lean_fragment": "Set.Infinite {n : ℕ | hasDivisibility n ∧ Even n}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "and infinitely many odd positive integers $n$",
+      "id": "infinitely-many-odd-lengths",
+      "lean_fragment": "Set.Infinite {n : ℕ | hasDivisibility n ∧ Odd n}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-3063558665c6a6b50ffdba8a85426a70468b01d7",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target uses natural-number divisibility and an inclusive prefix. For each positive exponent it requires infinitude of the even and odd solution sets separately.",
+      "credit": "Sagar Mandal and Mohan posed Question One dot Fifteen and proved its exponent two case in Theorem One dot Sixteen. Their introduction credits Fatehizadeh and Yaqubi for the exponent one even case and Flynn-Connolly for the exponent one odd case.",
+      "motivation": "For each of the first two positive exponents, infinitely many lengths of each parity give integral quotients. The question asks whether this persists for every positive exponent when the sum of Fibonacci powers is divided by the sum of powers of the corresponding indices.",
+      "statement": "For each fixed positive integer $k$, are there infinitely many even positive integers $n$ and infinitely many odd positive integers $n$ satisfying the divisibility condition below?\n\n$$\\sum_{i=1}^{n} i^{k-1} \\mid \\sum_{i=1}^{n} F_i^k.$$",
+      "title": "Mandal and Mohan’s question on divisibility of Fibonacci power sums"
+    },
+    "zh": {
+      "contribution": "Lean 命题采用自然数整除和包含两个端点的前缀区间，并对每个正整数指数分别要求偶数解集与奇数解集为无限集。",
+      "credit": "问题一点十五由 Sagar Mandal 与 Mohan 提出。两人还在定理一点十六证明指数为二时的两种奇偶情形。论文引言将指数为一的偶数情形归功于 Fatehizadeh 和 Yaqubi，将奇数情形的证明归功于 Flynn-Connolly。",
+      "motivation": "前两个正整数指数已有无穷多个偶数解和无穷多个奇数解。原问考察把斐波那契数幂和除以对应索引幂和时，这种无穷性是否对所有正整数指数成立。",
+      "statement": "对每个固定的正整数 $k$，满足下列整除条件的正整数 $n$ 中，是否有无穷多个偶数，也有无穷多个奇数？\n\n$$\\sum_{i=1}^{n} i^{k-1} \\mid \\sum_{i=1}^{n} F_i^k.$$",
+      "title": "Mandal 与 Mohan 的斐波那契幂和整除问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-224006-8B68-MandalMohanFibonacciPowerSumDivisibility",
+  "review_scope": {
+    "boundary_cases": "The first permitted exponent is one, where the left sum is the prefix length. The first permitted length is one, where both sums equal one. The Fibonacci recurrence separately begins at index zero.",
+    "correspondence": {
+      "conclusion": "The index power sum divides the Fibonacci power sum. Both the even and the odd positive lengths satisfying this condition must form infinite sets.",
+      "correspondence": "Both sums use the same natural-number interval with endpoints one and the candidate length. The ordered arguments of natural-number divisibility reproduce the order of the two printed sums.",
+      "definitions": "The opening definition fixes the zeroth and first Fibonacci values and the recurrence at every nonnegative index. The target uses the Mathlib Fibonacci function and inclusive finite sums.",
+      "hypotheses": "The exponent is at least one, and each candidate length is at least one. The positive exponent makes subtraction of one in the index exponent ordinary predecessor subtraction.",
+      "reviewer": "site-review-scCiolvW7p2mfVZqwiy0tmksqTdKIC7D4W0U_U752E8",
+      "scope": "The target formalizes the complete question from the first arXiv version, with the exponent one and exponent two cases included. The paper supplies earlier credit for exponent one and a proof of exponent two.",
+      "source_statement": "Question One dot Fifteen in the introduction asks for infinitely many positive prefix lengths of each parity for every fixed positive integer exponent, under the displayed power-sum divisibility."
+    },
+    "dependencies": "The target imports Mathlib for its natural-number Fibonacci function, finite intervals and sums, divisibility, parity and infinitude. It states the proposition directly.",
+    "domains": "The exponent, prefix length, summation index and Fibonacci values are natural numbers. Positivity of the exponent and length is explicit, and each summation index is at least one.",
+    "nonvacuity": "Every positive exponent must satisfy two infinitude assertions for disjoint parity classes. Each class can fail the question by failing to have infinitely many lengths.",
+    "preparer": "site-publication-3063558665c6a6b50ffdba8a85426a70468b01d7",
+    "reviewer": "site-review-scCiolvW7p2mfVZqwiy0tmksqTdKIC7D4W0U_U752E8",
+    "source_sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7",
+    "target_digest": "8bbd315bd04d4f3ac8d9b813cd3b59dc0a7b8b450b7f2452fce6e2e78f0b2c46"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sagar Mandal",
+      "Mohan"
+    ],
+    "locator": "Introduction, page four, Question One dot Fifteen.",
+    "path": "README.md",
+    "prior_credit": "The introduction credits Fatehizadeh and Yaqubi with the even case at exponent one and Flynn-Connolly with the odd case at exponent one. Mandal and Mohan establish both parities at exponent two in Theorem One dot Sixteen.",
+    "revision": "3063558665c6a6b50ffdba8a85426a70468b01d7",
+    "sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7"
+  },
+  "source_digest": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7",
+  "sources": {
+    "README.md": {
+      "sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 1 ≤ k →\n    let hasDivisibility (n : ℕ) : Prop :=\n      1 ≤ n ∧\n        (Finset.sum (Finset.Icc 1 n) (fun i => i ^ (k - 1))) ∣\n          (Finset.sum (Finset.Icc 1 n) (fun i => (Nat.fib i) ^ k))\n    Set.Infinite {n : ℕ | hasDivisibility n ∧ Even n} ∧\n      Set.Infinite {n : ℕ | hasDivisibility n ∧ Odd n}\n",
+    "state": "preparing",
+    "target_digest": "8bbd315bd04d4f3ac8d9b813cd3b59dc0a7b8b450b7f2452fce6e2e78f0b2c46"
+  },
+  "target_id": "proposition"
+}

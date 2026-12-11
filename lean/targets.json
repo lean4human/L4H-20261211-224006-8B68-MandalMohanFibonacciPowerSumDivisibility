@@ -24,6 +24,30 @@
           "value": "此问考察指数为一和二时已知的无穷性，能否推广到所有正整数指数，并在奇数与偶数前缀长度上分别成立。"
         }
       },
+      "review": {
+        "boundary_cases": "The first permitted exponent is one, where the left sum is the prefix length. The first permitted length is one, where both sums equal one. The Fibonacci recurrence separately begins at index zero.",
+        "correspondence": {
+          "conclusion": "The index power sum divides the Fibonacci power sum. Both the even and the odd positive lengths satisfying this condition must form infinite sets.",
+          "correspondence": "Both sums use the same natural-number interval with endpoints one and the candidate length. The ordered arguments of natural-number divisibility reproduce the order of the two printed sums.",
+          "definitions": "The opening definition fixes the zeroth and first Fibonacci values and the recurrence at every nonnegative index. The target uses the Mathlib Fibonacci function and inclusive finite sums.",
+          "hypotheses": "The exponent is at least one, and each candidate length is at least one. The positive exponent makes subtraction of one in the index exponent ordinary predecessor subtraction.",
+          "reviewer": "site-review-scCiolvW7p2mfVZqwiy0tmksqTdKIC7D4W0U_U752E8",
+          "scope": "The target formalizes the complete question from the first arXiv version, with the exponent one and exponent two cases included. The paper supplies earlier credit for exponent one and a proof of exponent two.",
+          "source_statement": "Question One dot Fifteen in the introduction asks for infinitely many positive prefix lengths of each parity for every fixed positive integer exponent, under the displayed power-sum divisibility."
+        },
+        "dependencies": "The target imports Mathlib for its natural-number Fibonacci function, finite intervals and sums, divisibility, parity and infinitude. It states the proposition directly.",
+        "domains": "The exponent, prefix length, summation index and Fibonacci values are natural numbers. Positivity of the exponent and length is explicit, and each summation index is at least one.",
+        "evidence": {
+          "audit_sha256": "51190f5b33d51a71eff8bb5575b44b609f7c46ff4937a2adcd8c7d0007f12588",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1cd1e55f722912a98f26d470414a635b1df7edf76b321b70caab99feb4115afa"
+        },
+        "nonvacuity": "Every positive exponent must satisfy two infinitude assertions for disjoint parity classes. Each class can fail the question by failing to have infinitely many lengths.",
+        "preparer": "site-publication-3063558665c6a6b50ffdba8a85426a70468b01d7",
+        "reviewer": "site-review-scCiolvW7p2mfVZqwiy0tmksqTdKIC7D4W0U_U752E8",
+        "source_sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7",
+        "target_digest": "8bbd315bd04d4f3ac8d9b813cd3b59dc0a7b8b450b7f2452fce6e2e78f0b2c46"
+      },
       "source": {
         "authors": [
           "Sagar Mandal",
@@ -35,7 +59,7 @@
         "revision": "3063558665c6a6b50ffdba8a85426a70468b01d7",
         "sha256": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8bbd315bd04d4f3ac8d9b813cd3b59dc0a7b8b450b7f2452fce6e2e78f0b2c46"
     }
   }

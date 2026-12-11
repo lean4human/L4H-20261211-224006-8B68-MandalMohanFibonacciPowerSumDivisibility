@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The bound excludes exponent zero and includes exponent one, where the index exponent is zero and the divisor is the length.",
+      "clause": "positive-exponent",
+      "conclusion": "The same exponent determines the index and Fibonacci powers in both parity classes.",
+      "definitions": "The Lean natural-number domain and lower bound of one represent the positive integer exponents of the published question.",
+      "dependencies": "The exponent binder uses natural numbers, their order, and natural subtraction by one in the subsequent divisor.",
+      "hypotheses": "For each natural-number exponent the implication passes the lower bound of one to its body.",
+      "nonvacuity": "Exponent one satisfies the antecedent, and every larger natural-number exponent satisfies it as well.",
+      "quantifiers": "The universal quantifier fixes one exponent at a time and places both infinitude assertions within that exponent’s scope.",
+      "scope_and_credit": "Mandal and Mohan ask about every positive exponent in Question One dot Fifteen. The exponent one and two results are cases of that quantifier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth value defines the sequence. The first possible summand uses the first value, which is one.",
+      "clause": "fibonacci-recurrence",
+      "conclusion": "Each summand on the right raises the Fibonacci number at the summation index to the fixed positive exponent.",
+      "definitions": "Nat.fib starts at zero and one at its first two indices and adds consecutive terms to obtain the next one.",
+      "dependencies": "The Mathlib Fibonacci function supplies the recurrence and its two initial values at natural-number indices.",
+      "hypotheses": "The recurrence starts at index zero, while the target evaluates the function only at indices from one through the positive length.",
+      "nonvacuity": "Every allowed prefix contains its first index and hence at least one Fibonacci summand.",
+      "quantifiers": "The Fibonacci recurrence is stated for every nonnegative index, and the sum evaluates it at each positive prefix index.",
+      "scope_and_credit": "The authors give the standard Fibonacci definition in the opening of their introduction on page one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both sums equal one at length one. At exponent one the left sum consists of one term equal to one for each prefix index.",
+      "clause": "prefix-divisibility",
+      "conclusion": "The left sum is the divisor and the right sum is the dividend in the printed condition and in Lean.",
+      "definitions": "The left natural-number sum takes index powers with exponent one below the fixed exponent. The right natural-number sum takes Fibonacci powers with the fixed exponent.",
+      "dependencies": "Finite inclusive intervals, powers, sums, the Fibonacci function and natural-number divisibility express the displayed relation directly.",
+      "hypotheses": "The length lower bound makes each interval nonempty. The positive exponent makes the predecessor exponent valid throughout the question.",
+      "nonvacuity": "The divisor is positive because it includes the index one term equal to one. The relation tests divisibility of the actual Fibonacci sum.",
+      "quantifiers": "At every candidate positive length both sums use that length as their upper limit. Each sum runs over the same prefix indices.",
+      "scope_and_credit": "The displayed divisibility is Question One dot Fifteen. Theorem One dot Sixteen gives its exponent two specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero has even parity and is excluded by the positive length bound. Two is the least length eligible by parity and positivity.",
+      "clause": "infinitely-many-even-lengths",
+      "conclusion": "The first Set.Infinite conjunct formalizes the requirement of infinitely many distinct positive even lengths.",
+      "definitions": "The set comprehension combines the shared prefix divisibility predicate with the natural-number evenness predicate.",
+      "dependencies": "This conjunct uses Mathlib evenness and set infinitude with the fixed exponent and shared positive-length divisibility predicate.",
+      "hypotheses": "Each set member must meet the positive length bound, the two-sum divisibility and the even parity requirement.",
+      "nonvacuity": "Even positivity permits infinitely many candidate lengths. The divisibility condition on that family is the mathematical obligation.",
+      "quantifiers": "Within each fixed positive exponent, the set of positive even lengths satisfying divisibility must be infinite.",
+      "scope_and_credit": "The even requirement is explicit in Question One dot Fifteen. Page one credits Fatehizadeh and Yaqubi for the case of exponent one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "One is the least positive odd length and satisfies the divisibility at every positive exponent because the two sums are one.",
+      "clause": "infinitely-many-odd-lengths",
+      "conclusion": "The second Set.Infinite conjunct formalizes the requirement of infinitely many distinct positive odd lengths.",
+      "definitions": "The set comprehension combines the shared prefix divisibility predicate with the natural-number oddness predicate.",
+      "dependencies": "This conjunct uses Mathlib oddness and set infinitude with the fixed exponent and shared positive-length divisibility predicate.",
+      "hypotheses": "Each set member must meet the positive length bound, the two-sum divisibility and the odd parity requirement.",
+      "nonvacuity": "The odd length one gives a witness. Set infinitude asks for infinitely many distinct witnesses in its parity class.",
+      "quantifiers": "Within each fixed positive exponent, the set of positive odd lengths satisfying divisibility must independently be infinite.",
+      "scope_and_credit": "The odd requirement is explicit in Question One dot Fifteen. Page one credits Flynn-Connolly with proving the exponent one conjecture of Fatehizadeh and Yaqubi.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "1cd1e55f722912a98f26d470414a635b1df7edf76b321b70caab99feb4115afa",
+  "repository": "lean4human/L4H-20261211-224006-8B68-MandalMohanFibonacciPowerSumDivisibility",
+  "reviewer_operation": "site-review-scCiolvW7p2mfVZqwiy0tmksqTdKIC7D4W0U_U752E8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question One dot Fifteen gives the positive exponent, shared positive prefix length, two inclusive sums, ordered divisibility and independent infinitude requirements for the even and odd lengths. The definition on page one supplies the Fibonacci initial values and recurrence, and the natural-number convention on page seven confirms the positive domain. The five anchored clauses give the universal exponent, the Fibonacci recurrence, the shared length and divisibility, and one conjunct for each parity. The surrounding results for the first two exponents give prior credit and leave the full published quantifier in the target.",
+  "source_digest": "e5097009654b29e8943bf818ff038b16fff4bbaa6d76eb3881af6930417feaa7",
+  "target_id": "proposition"
+}
